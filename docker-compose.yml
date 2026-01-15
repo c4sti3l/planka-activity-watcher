@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  planka-watcher:
+    image: ghcr.io/YOUR_ORG/planka-activity-watcher:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - planka_watcher_data:/data
+    command: >
+      sh -c "while true; do node index.js; sleep $((CHECK_INTERVAL_MINUTES * 60)); done"
+volumes:
+  planka_watcher_data:
